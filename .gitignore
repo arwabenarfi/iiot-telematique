@@ -2,3 +2,6 @@
 __pycache__/
 iiot.db
 data/*.mat
+iiot.db*
+.venv/
+__pycache__/
