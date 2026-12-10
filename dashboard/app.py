@@ -47,14 +47,14 @@ else:
     with left:
         st.plotly_chart(
             px.line(df, x="time", y=["crest", "kurt"], title="Facteur de crête et Kurtosis"),
-            use_container_width=True
+            width="stretch"
         )
         st.plotly_chart(
             px.line(df, x="time", y="rms", title="Évolution du RMS"),
-            use_container_width=True
+            width="stretch"
         )
     with right:
-                tab1, tab2 = st.tabs(["Spectre d'enveloppe", "FFT du signal brut"])
+        tab1, tab2 = st.tabs(["Spectre d'enveloppe", "FFT du signal brut"])
         for tab, table, title in [(tab1, "spectra", "Spectre d'enveloppe (BPFO ≈ 107.4 Hz)"),
                                   (tab2, "fft", "Spectre FFT du signal brut")]:
             with tab:
@@ -65,7 +65,7 @@ else:
                                   labels={"x": "Fréquence (Hz)", "y": "Amplitude"})
                     fig.add_vline(x=BPFO_HZ, line_dash="dash", line_color="red",
                                   annotation_text="BPFO")
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, width="stretch")
 
         fig2 = px.scatter(
             df, x="time", y="bpfo", color=df["alarm"].astype(str),
@@ -74,11 +74,11 @@ else:
             color_discrete_map={"0": "green", "1": "red"}
         )
         fig2.add_hline(y=SEUIL_BPFO, line_dash="dash", line_color="red", annotation_text="Seuil haut")
-        st.plotly_chart(fig2, use_container_width=True)
+        st.plotly_chart(fig2, width="stretch")
 
     st.subheader("Historique des dernières alarmes")
     alarmes = df[df["alarm"] == 1][["time", "rms", "crest", "kurt", "bpfo"]]
-    st.dataframe(alarmes.tail(20), use_container_width=True)
+    st.dataframe(alarmes.tail(20), width="stretch")
 
 if auto_refresh:
     time.sleep(2)
